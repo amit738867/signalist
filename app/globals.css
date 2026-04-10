@@ -1,0 +1,189 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-primary: var(--primary-color);
+  --color-background: var(--background-color);
+  --color-foreground: var(--foreground-color);
+  --color-border: var(--border-color);
+  --color-slate-950: #020617;
+  --font-outfit: var(--font-outfit);
+  --font-inter: var(--font-inter);
+}
+
+:root {
+  --background-color: #f8fafc;
+  --foreground-color: #020617; /* High contrast black */
+  --primary-color: #059669;    /* Clean emerald */
+  --border-color: #e2e8f0;    /* Soft slate border */
+  --radius: 1rem;
+}
+
+.dark {
+  --background-color: #020617;
+  --foreground-color: #f8fafc;
+  --primary-color: #10b981;
+  --border-color: #1e293b;
+}
+
+@layer base {
+  body {
+    background-color: var(--background-color);
+    color: var(--foreground-color);
+    font-family: var(--font-inter, sans-serif);
+    background-image: radial-gradient(at 0% 0%, rgba(5, 150, 105, 0.04) 0px, transparent 40%),
+                      radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.02) 0px, transparent 40%);
+    background-attachment: fixed;
+    @apply antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-outfit, sans-serif);
+    color: var(--foreground-color);
+    font-weight: 900;
+    @apply tracking-tighter;
+  }
+
+  p {
+    @apply leading-relaxed;
+    color: #475569; /* Slate-600 for safe contrast */
+  }
+}
+
+@utility glass-card {
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(226, 232, 240, 0.6);
+  box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.04), 0 0 1px 1px rgba(255, 255, 255, 0.3) inset;
+}
+
+@utility glass-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: rgba(248, 250, 252, 0.85); /* Slate-50 logic */
+  backdrop-filter: blur(16px);
+  border-bottom: 0;
+}
+
+@utility yellow-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  border-radius: 1.25rem;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  height: 3.5rem;
+  padding: 0 2.25rem;
+  background-color: #020617;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.7rem;
+  border: 1px solid transparent;
+  &:hover {
+    background-color: #059669;
+    box-shadow: 0 25px 50px -12px rgba(5, 150, 105, 0.25);
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+@utility hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  gap: 3rem; /* Increased for editorial feel */
+  align-items: start;
+}
+
+@utility heatmap-wrapper {
+  background-color: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: 2.5rem;
+  overflow: hidden;
+  height: 600px;
+  box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.08);
+  @media (min-width: 1024px) {
+    grid-column: span 8 / span 8;
+  }
+}
+
+@utility sidebar-wrapper {
+  @media (min-width: 1024px) {
+    grid-column: span 4 / span 4;
+  }
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+@utility heading-large {
+  font-size: 3rem;
+  line-height: 0.85;
+  @media (min-width: 768px) {
+    font-size: 5rem;
+  }
+  @media (min-width: 1024px) {
+    font-size: 7rem;
+  }
+  font-weight: 950;
+  letter-spacing: -0.06em;
+  color: var(--foreground-color);
+}
+
+@utility heading-md {
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: var(--foreground-color);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.2);
+  border-radius: 10px;
+}
+
+.tradingview-widget-container {
+  background-color: transparent !important;
+}
+
+/* Light Theme Auth Specifics */
+.auth-layout {
+  @apply flex min-h-screen w-full justify-between font-inter bg-slate-50;
+}
+
+.auth-left-section {
+  @apply flex min-h-screen flex-1 flex-col justify-start px-2 py-10 lg:justify-center lg:p-10;
+}
+
+.auth-logo {
+  @apply flex cursor-pointer items-center gap-2;
+}
+
+.auth-right-section {
+  @apply sticky top-0 flex h-screen w-1/2 flex-col justify-between bg-white border-l border-slate-100 p-24 max-xl:hidden;
+}
+
+.auth-blockquote {
+  @apply text-4xl font-black font-outfit text-slate-950 mb-8 italic tracking-tight leading-[1.1];
+}
+
+.auth-testimonial-author {
+  @apply text-sm font-black text-slate-950 uppercase tracking-widest;
+}
+
+.auth-dashboard-preview {
+  @apply rounded-[48px] border border-slate-200 shadow-2xl transition-all duration-700 hover:scale-[1.02];
+}
