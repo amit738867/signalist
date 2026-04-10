@@ -8,6 +8,7 @@ export const signUpByAdmin = async ({ email, password, fullName, country, invest
     console.log('Server: Starting signUpByAdmin for:', email);
     try {
         console.log('Server: Calling adminAuth.createUser...');
+        if (!adminAuth) throw new Error("Firebase Admin not initialized");
         const user = await adminAuth.createUser({
             email,
             password,
@@ -47,6 +48,7 @@ export const reportUserCreated = async ({ email, fullName, country, investmentGo
 export const setSessionCookie = async (idToken: string) => {
     try {
         const expiresIn = 60 * 60 * 24 * 5 * 1000; // 5 days
+        if (!adminAuth) throw new Error("Firebase Admin not initialized");
         const sessionCookie = await adminAuth.createSessionCookie(idToken, { expiresIn });
         const cookieStore = await cookies();
         

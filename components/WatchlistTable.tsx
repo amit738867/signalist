@@ -5,7 +5,15 @@ import { TrendingUp, TrendingDown, Bell, MoreVertical, Sparkles, LayoutGrid } fr
 import WatchlistButton from "@/components/WatchlistButton";
 import AlertModal from "@/components/AlertModal";
 
-const WatchlistTable = ({ watchlist, userEmail }: { watchlist: any[]; userEmail: string }) => {
+interface WatchlistWithData {
+    symbol: string;
+    company: string;
+    price: number;
+    change: number;
+    changePercent: number;
+}
+
+const WatchlistTable = ({ watchlist, userEmail }: { watchlist: WatchlistWithData[]; userEmail: string }) => {
     const [isMounted, setIsMounted] = React.useState(false);
 
     React.useEffect(() => {

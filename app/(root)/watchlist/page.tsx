@@ -8,6 +8,15 @@ import AlertsList from "@/components/AlertsList";
 import MarketNews from "@/components/MarketNews";
 import { redirect } from "next/navigation";
 
+import { WatchlistItem } from "@/database/models/watchlist.model";
+
+interface SerializedWatchlistItem {
+    symbol: string;
+    company: string;
+    addedAt: string;
+    userId: string;
+}
+
 export default async function WatchlistPage() {
     const session = await getSession();
     if (!session?.user?.email) redirect("/sign-in");
@@ -24,7 +33,7 @@ export default async function WatchlistPage() {
     const plainWatchlist = JSON.parse(JSON.stringify(watchlist));
 
     // Combine watchlist with quotes
-    const watchlistWithData = plainWatchlist.map((item: any) => ({
+    const watchlistWithData = plainWatchlist.map((item: SerializedWatchlistItem) => ({
         ...item,
         price: quotes[item.symbol]?.c || 0,
         change: quotes[item.symbol]?.d || 0,

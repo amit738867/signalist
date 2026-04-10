@@ -3,9 +3,14 @@ import React, { useTransition } from "react";
 import Link from "next/link";
 import { Trash2, AlertCircle, ArrowUpCircle, ArrowDownCircle, Bell, Target } from "lucide-react";
 import { deleteAlert } from "@/lib/actions/alert.actions";
+import { AlertItem } from "@/database/models/alert.model";
 import { toast } from "sonner";
 
-const AlertsList = ({ alerts, userEmail }: { alerts: any[]; userEmail: string }) => {
+interface SerializedAlert extends Omit<AlertItem, '_id'> {
+    _id: string;
+}
+
+const AlertsList = ({ alerts, userEmail }: { alerts: SerializedAlert[]; userEmail: string }) => {
     const [isPending, startTransition] = useTransition();
 
     const handleDelete = async (id: string, name: string) => {

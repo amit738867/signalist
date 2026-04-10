@@ -17,7 +17,7 @@ import { signOut as firebaseSignOut } from "firebase/auth";
 import { auth } from "@/lib/firebase/config";
 import { signOut } from "@/lib/actions/auth.actions";
 
-const UserDropdown = ({ user, initialStocks }: {user: User, initialStocks: StockWithWatchlistStatus[]}) => {
+const UserDropdown = ({ user }: {user: User}) => {
     const router = useRouter();
 
     const handleSignOut = async () => {
@@ -84,7 +84,7 @@ const UserDropdown = ({ user, initialStocks }: {user: User, initialStocks: Stock
                 </DropdownMenuItem>
                 
                 <div className="sm:hidden mt-2 p-2 pt-4 border-t border-slate-800/50">
-                    <NavItems initialStocks={initialStocks} />
+                    <NavItems />
                 </div>
             </DropdownMenuContent>
         </DropdownMenu>
